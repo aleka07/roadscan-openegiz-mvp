@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RoadScan · working module</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span>OpenEgiz / RoadScan</span>
+          <h1>Working road scanning module</h1>
+        </div>
+        <div class="health">
+          <span id="serverStatus" class="health-dot">сервер</span>
+          <span id="runStatus">waiting for processing</span>
+        </div>
+      </header>
+
+      <section class="summary-band">
+        <article>
+          <span>Data source</span>
+          <strong id="datasetMetric">CrackForest</strong>
+        </article>
+        <article>
+          <span>Model</span>
+          <strong id="modelMetric">RoadScan v1</strong>
+        </article>
+        <article>
+          <span>F1</span>
+          <strong id="f1Metric">--</strong>
+        </article>
+        <article>
+          <span>IoU</span>
+          <strong id="iouMetric">--</strong>
+        </article>
+        <article>
+          <span>Defects</span>
+          <strong id="detectionsMetric">--</strong>
+        </article>
+      </section>
+
+      <section class="toolbar">
+        <div>
+          <h2>Full processing chain</h2>
+          <p>Real pavement images are processed locally by a computer vision model, crack regions and masks are generated, quality is evaluated against reference masks, and a structured message is prepared for OpenEgiz.</p>
+        </div>
+        <div class="actions">
+          <button id="runReal" class="primary-btn" type="button">Run processing</button>
+          <button id="exportPayload" class="secondary-btn" type="button">Update message</button>
+        </div>
+      </section>
+
+      <section class="main-grid">
+        <section class="image-panel">
+          <div class="section-title">
+            <span>01</span>
+            <h2>Real frame and model annotation</h2>
+          </div>
+          <div class="image-stage">
+            <img id="annotatedImage" alt="Annotated pavement frame" src="">
+          </div>
+          <div id="sampleStrip" class="sample-strip"></div>
+        </section>
+
+        <aside class="metrics-panel">
+          <div class="section-title">
+            <span>02</span>
+            <h2>Metrics and defects</h2>
+          </div>
+          <dl class="metric-list">
+            <div><dt>Precision</dt><dd id="precisionValue">--</dd></div>
+            <div><dt>Recall</dt><dd id="recallValue">--</dd></div>
+            <div><dt>F-measure</dt><dd id="f1Value">--</dd></div>
+            <div><dt>IoU</dt><dd id="iouValue">--</dd></div>
+          </dl>
+          <div id="detectionList" class="detection-list"></div>
+        </aside>
+      </section>
+
+      <section class="lower-grid">
+        <section class="map-panel">
+          <div class="section-title">
+            <span>03</span>
+            <h2>OpenEgiz layer</h2>
+          </div>
+          <div id="map" class="map"></div>
+        </section>
+
+        <section class="payload-panel">
+          <div class="section-title">
+            <span>04</span>
+            <h2>OpenEgiz message</h2>
+          </div>
+          <p>Topic: <code>telemetry/org.openegiz:road-scan-mvp</code>. Path: <code>/features</code>.</p>
+          <pre id="payloadBox">{}</pre>
+        </section>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
